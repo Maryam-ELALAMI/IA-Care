@@ -26,3 +26,41 @@ describe('CareAI offline gateway fallback', () => {
     }
   });
 });
+
+describe('CareAI gateway response contracts (synthetic, no live models)', () => {
+  it('accepts OpenAI-style responses without embedding an authorization secret', async () => {
+    const calls = [];
+    mock.method(globalThis, 'fetch', async (url, options) => {
+      calls.push({ url, options });
+      return { ok: true, json: async () => ({ choices: [{ message: { content: 'synthetic output' } }], usage: { prompt_tokens_saved: 3 } }) };
+    });
+    try {
+      const result = await generateLocalClinicalSummary('synthetic test');
+      assert.equal(result.status, 'success');
+      assert.equal(result.summary, 'synthetic output');
+      assert.equal(result.tokensSaved, 3);
+      assert.equal(calls.length, 1);
+      assert.equal(new Headers(calls[0].options.headers).has('authorization'), false);
+    } finally {
+      mock.restoreAll();
+    }
+  });
+
+  it('accepts Ollama-style response after the two OpenAI-style gateways fail', async () => {
+    const calls = [];
+    mock.method(globalThis, 'fetch', async (url) => {
+      calls.push(url);
+      if (calls.length < 3) return { ok: false };
+      return { ok: true, json: async () => ({ message: { content: 'synthetic local output' } }) };
+    });
+    try {
+      const result = await generateLocalClinicalSummary('synthetic test');
+      assert.equal(result.status, 'success');
+      assert.equal(result.summary, 'synthetic local output');
+      assert.equal(calls.length, 3);
+      assert.match(calls[2], /11434/);
+    } finally {
+      mock.restoreAll();
+    }
+  });
+});

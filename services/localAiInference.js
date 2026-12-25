@@ -21,8 +21,8 @@ export async function generateLocalClinicalSummary(symptoms, domain = "general")
                 response = await fetch(gateway.url, {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": "Bearer sk-omniroute-master-key"
+                        "Content-Type": "application/json"
+                        // Any provider credential must be injected by a trusted local server-side proxy.
                     },
                     body: JSON.stringify({
                         model: "groq-llama-70b", // Auto-fallback to local-coder / gemini if offline

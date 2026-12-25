@@ -33,3 +33,6 @@ __pycache__/
 temp_*
 
 # Environment & Security Exclusions
+
+.env.*
+!.env.example
