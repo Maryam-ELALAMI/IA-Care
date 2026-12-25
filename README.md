@@ -11,7 +11,10 @@
 
 <br/>
 
-**CareAI (`IA-Care`)** is a modern, responsive web application and clinical screening dashboard designed for multi-disease medical detection (Skin Cancer, Brain Tumor, Alzheimer's, and Parkinson's) paired with a conversational healthcare assistant interface.
+**CareAI (`IA-Care`)** is an academic front-end prototype exploring multi-disease screening workflows (Skin Cancer, Brain Tumor, Alzheimer's, and Parkinson's) paired with a conversational healthcare assistant interface.
+
+> [!IMPORTANT]
+> Academic demonstration only. This repository does not establish clinical validation, diagnostic accuracy or regulatory approval. Do not use it for diagnosis, treatment or emergency triage, and do not upload identifiable patient data. The assistant may contact configured local LLM gateways; use synthetic examples only.
 
 Developed as a flagship academic project at **ENIAD** (*École Nationale d'Intelligence Artificielle et du Digital*).
 
@@ -36,10 +39,10 @@ Developed as a flagship academic project at **ENIAD** (*École Nationale d'Intel
 
 ## 🌟 Key Highlights & Live Demo
 
-- **🚀 Live Production Deployment**: Hosted live on GitHub Pages with automated CI/CD:
+- **🚀 Live Prototype Demo**: Hosted live on GitHub Pages with automated CI/CD:
   👉 **[https://maryam-elalami.github.io/IA-Care/](https://maryam-elalami.github.io/IA-Care/)**
 - **⚡ Modern Frontend Stack**: Powered by **React 18**, **Vite**, and **Dart Sass** for lightning-fast HMR and optimized production bundles.
-- **🛡️ 100% Green CI & Code Quality**: Verified with automated ESLint 9 flat config, build checks, and monitoring evaluation suites.
+- **🛡️ Automated CI & Code Quality**: Verified with automated ESLint 9 flat config, build checks, and monitoring evaluation suites.
 - **🎨 Responsive Clinical UI**: Clean sidebar navigation, drag-and-drop file ingestion, image validation, and tailored telemetry.
 
 ---
@@ -143,7 +146,7 @@ IA-Care/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- **Node.js**: v18.x or v20.x LTS
+- **Node.js**: v20.19+ or v22.12+ (Vite 8)
 - **npm**: v9.x or higher
 
 ### Installation & Local Run
@@ -171,7 +174,13 @@ IA-Care/
    ```
    Outputs an optimized production bundle to `dist/`.
 
-5. **Run code quality linter:**
+5. **Run automated JavaScript smoke tests:**
+   ```bash
+   npm test
+   ```
+   Tests use Node's built-in test runner and simulate offline gateway behavior.
+
+6. **Run code quality linter:**
    ```bash
    npm run lint
    ```
@@ -180,10 +189,10 @@ IA-Care/
 
 ## 🧪 Quality Assurance & CI/CD
 
-The repository implements automated CI/CD pipelines verified on every push and pull request:
-- **Linting & Code Consistency**: ESLint flat config with React and Jest global rules.
+The repository includes automated CI/CD pipelines. The evaluation harness checks basic service availability and reports illustrative fixed metric values; these are not clinical accuracy measurements.
+- **Linting & Code Consistency**: ESLint flat config with React rules.
 - **Production Asset Validation**: Complete Vite production build and tree-shaking verification.
-- **Continuous Deployment**: Automated GitHub Pages workflow deploying directly to production.
+- **Continuous Deployment**: Automated GitHub Pages workflow deploying the demonstration site.
 - **Observability Specs**: Metrics and telemetry specifications validated via `eval_harness.js`.
 
 ---
