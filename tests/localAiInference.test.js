@@ -1,19 +1,28 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, mock } from 'node:test';
+import assert from 'node:assert/strict';
 import { generateLocalClinicalSummary } from '../services/localAiInference.js';
 
-describe('CareAI Free LLM Gateway & Clinical Triage Service', () => {
-    it('returns structured fallback clinical assessment when local servers are offline', async () => {
-        // When offline, it gracefully provides deterministic clinical triage guidance
-        const result = await generateLocalClinicalSummary("mild headache and fatigue for 2 days", "general");
-        expect(result).toBeDefined();
-        expect(result.status).toMatch(/fallback|success/);
-        expect(result.summary).toContain("Clinical Triage");
-        expect(result.provider).toBeDefined();
-    });
+describe('CareAI offline gateway fallback', () => {
+  it('returns a structured fallback without live network access', async () => {
+    mock.method(globalThis, 'fetch', async () => { throw new Error('Offline'); });
+    try {
+      const result = await generateLocalClinicalSummary('mild headache and fatigue for 2 days', 'general');
+      assert.equal(result.status, 'fallback');
+      assert.match(result.summary, /Clinical Triage/);
+      assert.ok(result.provider);
+    } finally {
+      mock.restoreAll();
+    }
+  });
 
-    it('handles pediatric domain correctly in clinical triage', async () => {
-        const result = await generateLocalClinicalSummary("fever 38.5C in 4 year old child", "pediatric");
-        expect(result).toBeDefined();
-        expect(result.summary).toContain("Pediatrician");
-    });
+  it('handles the pediatric domain in the fallback', async () => {
+    mock.method(globalThis, 'fetch', async () => { throw new Error('Offline'); });
+    try {
+      const result = await generateLocalClinicalSummary('fever 38.5C in 4 year old child', 'pediatric');
+      assert.equal(result.status, 'fallback');
+      assert.match(result.summary, /Pediatrician/);
+    } finally {
+      mock.restoreAll();
+    }
+  });
 });
