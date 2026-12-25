@@ -54,6 +54,9 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Run JavaScript Tests
+        run: npm test
+
       - name: Run Production Build
         run: npm run build
 
